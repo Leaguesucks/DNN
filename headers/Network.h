@@ -28,7 +28,7 @@ class Network {
         std::vector<double> Xs; // The inputs to feed into this network
         std::vector<double> Y_HAT; // The outputs of this network
         Loss_Type loss_type;
-        size_t t; // The time step for the Adam optimizer
+        size_t t = 0; // The time step for the Adam optimizer
         const uint32_t VERSION = 4;
         bool accumulate_gradients = false; // Set to true if you want to accumulate gradients for multiple batches before updating the weights
 

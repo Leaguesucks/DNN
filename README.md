@@ -387,44 +387,30 @@ MNIST is useful for implementing a neural network from first principles because 
 
 ## Project Structure
 
-A typical project layout is:
-
 ```text
 .
 ├── headers/
 │   ├── Adam.h
 │   ├── Layer.h
-│   ├── Loss.h
 │   ├── MNIST.h
-│   └── Network.h
-│
-├── src/
-│   ├── Adam.cpp
-│   ├── Layer.cpp
-│   ├── Loss.cpp
-│   ├── MNIST.cpp
-│   └── Network.cpp
-│
-├── tests/
-│   └── ...
-│
-├── mnist/
-│   ├── train-images.idx3-ubyte
-│   ├── train-labels.idx1-ubyte
-│   ├── t10k-images.idx3-ubyte
-│   └── t10k-labels.idx1-ubyte
-│
+│   ├── Network.h
+│   ├── Neuron.h
+│   └── test.h
+├── Adam.cpp               # Adam optimizer
+├── Layer.cpp              # Fully connected layer and activations
+├── MNIST.cpp              # MNIST dataset loader
+├── Network.cpp            # Forward/backpropagation, losses, save/load
+├── Neuron.cpp             # Original per-neuron design (no longer compiled)
+├── main.cpp               # Training entry point
+├── test.cpp               # Numerical gradient check
+├── MNIST_Display.py       # Prediction visualizer
+├── mnist/                 # MNIST image and label files
 ├── training/
-│   └── mnist_train.bin
-│
-├── python/
-│   └── ...
-│
-├── main.cpp
+│   └── mnist_train.bin    # Saved network
+├── Makefile
+├── setup.sh
 └── README.md
 ```
-
-The exact directory structure may change depending on the current build configuration.
 
 ---
 
@@ -699,12 +685,10 @@ The philosophy is simple:
 
 > **Understand it first. Optimize it second.**
 
-> **WHO THE F NEEDS TORCH WHEN WE CAN WRITE OUR OWN NEURAL NETWORK**
-
 ---
 
 ## License
 
 This project is intended primarily for educational and experimental purposes.
 
-You can do whatever the f you want with it.
+You are free to use, modify, and share it.
