@@ -97,15 +97,15 @@ Softmax converts the final logits into a probability distribution.
 
 For neuron `i`:
 
-$$
+```math
 z_i = \sum_j w_{ij}x_j + b_i
-$$
+```
 
 The activation is:
 
-$$
+```math
 a_i = f(z_i)
-$$
+```
 
 ---
 
@@ -113,19 +113,19 @@ $$
 
 Hidden layers use ReLU:
 
-$$
-ReLU(x) = max(0,x)
-$$
+```math
+\mathrm{ReLU}(x) = \max(0,x)
+```
 
 Its derivative is:
 
-$$
-ReLU'(x) =
+```math
+\mathrm{ReLU}'(x) =
 \begin{cases}
 1 & x > 0 \\
 0 & x \leq 0
 \end{cases}
-$$
+```
 
 ---
 
@@ -133,17 +133,15 @@ $$
 
 The output layer uses numerically stable Softmax:
 
-$$
-softmax(z_i) =
-\frac{e^{z_i-z_{max}}}
-{\sum_j e^{z_j-z_{max}}}
-$$
+```math
+\mathrm{softmax}(z_i) = \frac{e^{z_i-z_{\max}}}{\sum_j e^{z_j-z_{\max}}}
+```
 
 where:
 
-$$
-z_{max} = max_j(z_j)
-$$
+```math
+z_{\max} = \max_j(z_j)
+```
 
 Subtracting the maximum value improves numerical stability and prevents unnecessary overflow during exponentiation.
 
@@ -153,33 +151,29 @@ Subtracting the maximum value improves numerical stability and prevents unnecess
 
 For a one-hot target vector:
 
-$$
-L = -\sum_i y_i log(\hat{y}_i)
-$$
+```math
+L = -\sum_i y_i \log(\hat{y}_i)
+```
 
 Because the target vector contains only one non-zero value:
 
-$$
-L = -log(\hat{y}_{correct})
-$$
+```math
+L = -\log(\hat{y}_{\mathrm{correct}})
+```
 
 The derivative with respect to the Softmax output is:
 
-$$
-\frac{\partial L}{\partial \hat{y}_i}
-=
--\frac{y_i}{\hat{y}_i}
-$$
+```math
+\frac{\partial L}{\partial \hat{y}_i} = -\frac{y_i}{\hat{y}_i}
+```
 
 The current implementation supports the general Softmax Jacobian during backpropagation.
 
 When Softmax and Cross-Entropy are combined, the derivative can be simplified to:
 
-$$
-\frac{\partial L}{\partial z_i}
-=
-\hat{y}_i - y_i
-$$
+```math
+\frac{\partial L}{\partial z_i} = \hat{y}_i - y_i
+```
 
 This avoids explicitly calculating the Softmax Jacobian and makes the output-layer derivative much cheaper to calculate.
 
@@ -191,11 +185,9 @@ The network calculates gradients using the chain rule.
 
 For a weight:
 
-$$
-\frac{\partial L}{\partial w_{ij}}
-=
-\delta_i a_j
-$$
+```math
+\frac{\partial L}{\partial w_{ij}} = \delta_i a_j
+```
 
 where:
 
@@ -204,11 +196,9 @@ where:
 
 The bias gradient is:
 
-$$
-\frac{\partial L}{\partial b_i}
-=
-\delta_i
-$$
+```math
+\frac{\partial L}{\partial b_i} = \delta_i
+```
 
 Gradients are accumulated across a mini-batch before the optimizer updates the parameters.
 
@@ -220,44 +210,31 @@ Training uses the Adam optimization algorithm.
 
 The first moment is:
 
-$$
-m_t =
-\beta_1 m_{t-1}
-+
-(1-\beta_1)g_t
-$$
+```math
+m_t = \beta_1 m_{t-1} + (1-\beta_1)g_t
+```
 
 The second moment is:
 
-$$
-v_t =
-\beta_2 v_{t-1}
-+
-(1-\beta_2)g_t^2
-$$
+```math
+v_t = \beta_2 v_{t-1} + (1-\beta_2)g_t^2
+```
 
 Bias correction:
 
-$$
-\hat{m}_t =
-\frac{m_t}{1-\beta_1^t}
-$$
+```math
+\hat{m}_t = \frac{m_t}{1-\beta_1^t}
+```
 
-$$
-\hat{v}_t =
-\frac{v_t}{1-\beta_2^t}
-$$
+```math
+\hat{v}_t = \frac{v_t}{1-\beta_2^t}
+```
 
 Parameter update:
 
-$$
-\theta_t =
-\theta_{t-1}
--
-\alpha
-\frac{\hat{m}_t}
-{\sqrt{\hat{v}_t}+\epsilon}
-$$
+```math
+\theta_t = \theta_{t-1} - \alpha \frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}
+```
 
 Default parameters:
 
@@ -295,12 +272,9 @@ Numerical gradient checking is used to verify the backpropagation implementation
 
 The analytical gradient is compared against a numerical approximation using the central difference method:
 
-$$
-\frac{\partial L}{\partial w}
-\approx
-\frac{L(w+\epsilon)-L(w-\epsilon)}
-{2\epsilon}
-$$
+```math
+\frac{\partial L}{\partial w} \approx \frac{L(w+\epsilon)-L(w-\epsilon)}{2\epsilon}
+```
 
 A full gradient check produced:
 
